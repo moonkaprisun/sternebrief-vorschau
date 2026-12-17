@@ -22,16 +22,14 @@ h3,.go{font-family:"DM Sans",Arial,sans-serif}
 .go::after{content:"→";font:500 19px/1 "DM Sans",sans-serif;flex:none;transition:transform .2s}
 .go:hover::after{transform:translateX(4px)}
 .go:hover,.link:hover,.inline:hover,nav a:hover,footer button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.notice{color:#fff;background:var(--ink);padding:10px 24px;text-align:center;font-size:13px;line-height:1.45}
-.notice button{border-bottom:1px dashed currentColor;font-weight:660;margin-left:5px}
-.notice button:hover{color:var(--yellow)}
+
 header{border:0;background:#fff}
 .masthead{width:min(96%,1620px);height:76px;margin:auto;gap:14px}
 .brand,footer .brand{gap:7px;letter-spacing:-.066em;font:800 clamp(26px,2.1vw,36px)/1 var(--display);letter-spacing:-.061em;color:#15130f}
 .brand img{width:1.85em;height:auto}
 nav{margin-left:clamp(15px,2.2vw,48px);gap:clamp(16px,2.05vw,38px);margin-right:auto}
 nav a{font-size:14px;font-weight:660}
-nav a:hover,.notice button:hover{color:inherit}
+nav a:hover{color:inherit}
 header .button{font-size:14px;min-height:45px;padding:11px 22px}
 header .header-cta{order:1}
 .menu{order:2}
@@ -83,9 +81,10 @@ header .header-cta{order:1}
 .showcase .duo{padding-block:clamp(40px,4vw,86px);border-bottom:1px solid var(--line)}
 .letter-stage{width:100%;margin:0 auto}
 .targets .duo{padding-block:clamp(55px,5vw,96px)}
-.targets .qr-example{grid-area:1/1;justify-self:center;max-width:min(100%,480px);margin:0}
+.targets .qr-example{grid-area:1/1;justify-self:center;width:100%;max-width:480px;margin:0}
 .qr-card img{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 2%,#000 98%,transparent);mask-composite:intersect}
-.targets .qr-card span{color:#102740}
+.version-c .qr-card strong,.version-c .qr-card span{font:700 5cqi/1 "DM Sans",Arial,sans-serif;letter-spacing:-.03em;color:#121c28}
+.version-c .qr-card strong{position:absolute;inset:15% 0 auto;transform:translateY(-50%);text-align:center;font-size:4.7cqi}
 
 .version-c .film-intro{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:7%;align-items:center}
 .film-intro video{border-radius:0;box-shadow:none}
@@ -113,19 +112,9 @@ header .header-cta{order:1}
 #muster{border-color:var(--pine)}
 #muster .close{color:var(--pine);background:var(--yellow)}
 #muster .sample-head .label{color:var(--pine)}
-#muster .qr-card span{color:#102740}
 .measure h2 em,.measure .report-copy .label{color:var(--yellow)}
 .measure .report-copy p:not(.label){color:#fff}
 
-
-.proof{background:#fff;color:var(--ink)}
-.proof .label,.proof em,.proof p:not(.label),.counts small{color:inherit}
-.proof h2{max-width:22em;margin:auto}
-
-.counts a{grid-template-columns:1fr}
-.counts a strong{grid-column:1;justify-self:center;font:490 clamp(50px,5vw,85px)/1.2 var(--serif);letter-spacing:-.055em}
-.counts a+a{border-color:var(--line)}
-.counts a:hover strong{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:4px;text-underline-offset:5px}
 .faq{border-top:1px solid var(--line)}
 summary{font-weight:570}
 .contact{background:var(--yellow);border:none}
@@ -147,7 +136,7 @@ form .button.red:hover{background:#3f352a;box-shadow:0 3px 0 #16110c}
   .features{gap:16px}
 }
 @media(max-width:900px){
-  .notice{display:none}
+
   html:has(.version-c nav.open){overflow:hidden}
   .version-c header:has(nav.open){z-index:6}
   .version-c header:has(nav.open) .menu{color:var(--pine);font-size:29px}
@@ -226,13 +215,6 @@ form .button.red:hover{background:#3f352a;box-shadow:0 3px 0 #16110c}
   .price-sheet .button{padding-inline:7px;font-size:14px}
   .contact-inner{grid-template-columns:1fr;gap:25px}
   .faq{grid-template-columns:1fr;gap:20px}
-  .counts{grid-template-columns:1fr 1fr;gap:0;margin:20px 0}
-  .counts a,.counts a+a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:20px 5px;text-align:center;border:0}
-  .counts a:nth-child(even){border-left:1px solid var(--line)}
-  .counts a:nth-child(n+3){border-top:1px solid var(--line)}
-  .counts a strong{font-size:47px}
-  .counts a span{font-size:14px}
-  .counts a small{font-size:12px;line-height:1.4}
 
   .price-sheet,form{border-radius:10px}
 
@@ -258,4 +240,69 @@ form .button.red:hover{background:#3f352a;box-shadow:0 3px 0 #16110c}
 }
 @media(prefers-reduced-motion:reduce){
   .button:hover,.go:hover::after{transform:none}
+}
+
+/* Variante C – Vertrauenszeile, Markenbelege und Papiermuster */
+.version-c .trust-bar{background:var(--pine)}
+.version-c .trust-bar strong{color:var(--yellow)}
+.version-c .trust-bar button:hover{color:var(--yellow)}
+.version-c .brand-proof{
+  margin-block:clamp(40px,5vw,86px);
+  container-type:inline-size;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  background:var(--yellow);color:var(--ink);--pop:var(--pine);--hair:#113d3559
+}
+.mail-hook{position:relative;container-type:inline-size;display:grid;grid-template-rows:43% 1fr;align-items:center;min-height:43cqi;isolation:isolate;background:#002f19;color:#fffaf0;text-align:center}
+.mail-hook img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.mail-hook h2{font-size:9cqi;line-height:1.08;letter-spacing:-.05em}
+.mail-hook h2 em{color:var(--yellow)}
+.mail-case{width:80%;container-type:inline-size;margin:auto;padding-block:clamp(30px,3.8cqi,64px)}
+.mail-case p{color:inherit}
+.mail-question{font:480 7.3cqi/1.1 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+.mail-question em{display:inline;transform:none;font:inherit;font-style:italic;letter-spacing:inherit;color:var(--pine)}
+.mail-scan,.mail-result{font-size:clamp(16px,3.55cqi,23px);line-height:1.4;letter-spacing:-.012em;text-wrap:pretty}
+.mail-scan{margin-top:3cqi}
+.mail-result{margin:5cqi 0;padding-top:5cqi;border-top:1px solid var(--hair)}
+.mail-result strong{display:block;color:var(--pine);font:525 9.2cqi/1.08 var(--serif);letter-spacing:-.055em;margin-bottom:2.5cqi}
+.mail-case .button{color:#fff;background:var(--pine);border-color:var(--pine);font-size:clamp(15px,3.1cqi,18px);padding-inline:min(26px,4cqi)}
+.mail-case .button:hover{background:var(--ink)}
+.mail-case details{border:none;margin-top:8px}
+.mail-case summary{justify-content:start;gap:6px;padding:8px 0;min-height:44px;width:fit-content;color:var(--pine);font-size:clamp(14px,2.85cqi,17px);font-weight:640}
+.mail-case summary:hover{text-decoration:underline;text-underline-offset:.2em}
+.mail-case summary::after{min-width:1em;font-size:1.3em;color:inherit}
+.mail-case .sources>div{gap:4cqi}
+.mail-case .button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:759px){
+ .version-c .brand-proof{width:92%;margin-block:clamp(28px,8vw,46px);grid-template-columns:1fr}
+ .mail-hook{min-height:85cqi}
+ .mail-case{width:var(--wrap);max-width:520px;padding-block:26px 18px}
+ .mail-question{font-size:8cqi}
+ .mail-result strong{font-size:9.5cqi}
+ .mail-case .button{padding-inline:min(16px,3cqi);width:100%;font-size:clamp(14px,4.2cqi,17px)}
+ .mail-case summary{margin-inline:auto}
+}
+@media(min-width:501px) and (max-width:759px){
+ .mail-hook{min-height:75cqi}
+ .mail-hook img{object-position:center 50%}
+ .mail-hook h2{font-size:7.5cqi}
+}
+.version-c .name-test button{background:var(--pine)}
+.version-c .name-test button:hover{background:var(--ink)}
+.version-c .paper-actions{display:flex;align-items:center;gap:0 23px;flex-wrap:wrap}
+.version-c .features .scan-detail{display:block;cursor:zoom-in;position:relative;align-self:center;overflow:hidden;border-radius:12px;aspect-ratio:1/1;width:100%}
+.version-c .scan-detail img{position:absolute;inset:0;min-height:0;max-height:none;object-position:50% 50%;transform:scale(1.22);transform-origin:60% 50%}
+#scan{width:min(94vw,130dvh,1000px);max-width:94vw;aspect-ratio:1.48;overflow:hidden;border:0;background:#241e18}
+#scan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.34);transform-origin:60% 50%}
+#scan .close{background:var(--yellow)}
+@media(max-width:700px) and (orientation:portrait){
+ #scan{aspect-ratio:1.04}
+ #scan img{transform:scale(2.4);transform-origin:79% 59%}
+}
+@media(max-width:900px){
+ .version-c nav.open{max-height:calc(100dvh - 125px)}
+ .version-c .paper-actions .go{margin-top:14px}
+}
+@media(max-width:700px){
+ .version-c .features .scan-detail{aspect-ratio:1.56;border-radius:0}
+ .version-c .scan-detail img{height:100%;border-radius:0}
 }

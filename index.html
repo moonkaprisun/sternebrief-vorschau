@@ -22,15 +22,18 @@
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
-  <link rel="stylesheet" href="c.css?v=6">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="c.css?v=12">
   <script src="handschrift.js" defer></script>
-  <script src="site.js?v=11" defer></script>
+  <script src="site.js?v=12" defer></script>
 </head>
 <body id="oben" class="version-c">
   <a class="skip" href="#inhalt">Zum Inhalt</a>
-  <aside class="notice">Der erste Entwurf für deine Marke ist kostenlos. <button data-open="muster" type="button">Musterbrief lesen</button></aside>
   <header>
+    <div class="trust-bar">
+      <a href="#erfahrung"><strong>Fast 400 Bewertungen</strong> aus unseren Briefaktionen <span>bei BebeLux und STARKFELD</span></a>
+      <button type="button" data-open="muster">Handschrift testen</button>
+    </div>
     <div class="masthead">
       <a class="brand" href="#oben" aria-label="Sternebrief – Startseite"><img src="assets/c-sternbrief.webp" width="56" height="56" alt="">Sternebrief</a>
       <nav id="navigation" aria-label="Hauptnavigation">
@@ -59,11 +62,34 @@
       </picture>
       <div class="cover-copy">
         <h1 id="headline">Die nächste Bewertung<br> beginnt <em>im Briefkasten.</em></h1>
-        <p>Wir schicken deinen Kunden einen persönlichen Brief mit echter Tinte. Ein Scan führt direkt zur Bewertung in deinem Shop oder auf Amazon.</p>
+        <p>Wir schicken deinen Kunden einen Brief mit echter Tinte und bis zu zwei QR‑Codes. Sie wählen, wo sie bewerten. Zum Beispiel im Shop oder auf Amazon.</p>
         <div class="cover-actions">
           <a class="button" href="#rueckruf">Kostenlosen Rückruf anfragen</a>
-          <button type="button" class="link" data-open="muster">Musterbrief lesen</button>
+          <button type="button" class="link" data-open="muster">Brief mit deinem Namen testen</button>
         </div>
+      </div>
+    </section>
+    <section class="brand-proof wrap" id="erfahrung" aria-labelledby="our-stores">
+      <div class="mail-hook">
+        <img src="assets/c-bewertungsmail-loeschen.webp" width="1122" height="1402" alt="Eine rote Löschtaste liegt auf einem gelben Briefumschlag.">
+        <h2 id="our-stores">Bewertungsmails?<br><em>Löschst du doch auch.</em></h2>
+      </div>
+      <div class="mail-case">
+        <p class="mail-question">Und wann hast du zuletzt einen persönlichen Brief <em>ungeöffnet weggeworfen?</em></p>
+        <p class="mail-scan">Wer den Brief öffnet, kommt mit einem Scan direkt zur Bewertung.</p>
+        <p class="mail-result"><strong>Fast 400 Bewertungen</strong> haben wir für unsere eigenen Marken <b>BebeLux</b> und <b>STARKFELD</b> per Brief eingeholt.</p>
+        <a class="button" href="#rueckruf">Kostenlosen Briefentwurf anfragen</a>
+        <details>
+          <summary>Bewertungen unserer Marken lesen</summary>
+          <div class="sources">
+            <div><h3>BebeLux</h3>
+              <a href="https://www.amazon.de/dp/B0FD9JSJDC" target="_blank" rel="noopener noreferrer" aria-label="BebeWarm V2 auf Amazon ansehen">Amazon</a>
+              <a href="https://de.trustpilot.com/review/bebe-lux.de" target="_blank" rel="noopener noreferrer" aria-label="BebeLux auf Trustpilot ansehen">Trustpilot</a></div>
+            <div><h3>STARKFELD</h3>
+              <a href="https://www.amazon.de/dp/B0GFXC9ZK5" target="_blank" rel="noopener noreferrer" aria-label="STARKBOOTS V2 auf Amazon ansehen">Amazon</a>
+              <a href="https://de.trustpilot.com/review/starkfeld.com" target="_blank" rel="noopener noreferrer" aria-label="STARKFELD auf Trustpilot ansehen">Trustpilot</a></div>
+          </div>
+        </details>
       </div>
     </section>
     <section class="how" id="ablauf" aria-labelledby="how">
@@ -75,8 +101,8 @@
         <div class="features">
           <article>
             <div>
-              <h3>Ein Brief in deinem Ton</h3>
-              <p>Du erzählst uns, wie du mit deinen Kunden sprichst. Wir machen daraus eine persönliche Bitte um eine ehrliche Bewertung.</p>
+              <h3>Klingt das nach dir?</h3>
+              <p>Lies den Entwurf laut vor. Würdest du das so zu deinem Kunden sagen? Wenn nicht, schreiben wir ihn um. Der erste Entwurf ist kostenlos.</p>
               <button type="button" data-open="muster" class="go">Drei Beispiele lesen</button>
             </div>
             <img src="assets/c-tinte.webp" alt="Kugelschreiberspitze auf strukturiertem Papier" width="620" height="620" loading="lazy">
@@ -89,13 +115,13 @@
             </div>
             <img src="assets/c-umschlaege.webp" alt="Mit Garn gebündelte gelbe Umschläge" width="620" height="620" loading="lazy">
           </article>
-          <article>
+          <article id="postkarte">
             <div>
               <h3>Bis zu 2 QR‑Codes</h3>
-              <p>Du gibst uns die Links. Wir testen sie und drucken für jedes Ziel einen Code auf denselben Brief. Deine Kunden wählen selbst.</p>
+              <p>Links schreiben wir deinen Gruß mit echter Tinte. Rechts drucken wir die QR‑Codes mit dem Namen der Plattform. Lena entscheidet, wo sie bewertet.</p>
               <a class="go" href="#ziele">Shop und Amazon im Beispiel</a>
             </div>
-            <img src="assets/c-scan.webp" alt="Eine Kundin scannt den QR-Code auf ihrer Karte" width="620" height="620" loading="lazy">
+            <button type="button" class="scan-detail" data-open="scan" aria-haspopup="dialog" aria-label="Postkarte mit beiden QR-Codes vergrößern"><img src="assets/c-scan.webp" alt="Auf dem gelben Umschlag und im iPhone-Display ist dieselbe Postkarte zu sehen. Links steht Mias handschriftlicher Gruß, rechts sind die QR-Codes für Shop und Amazon aufgedruckt." width="1254" height="1254" loading="lazy"></button>
           </article>
           <article>
             <div>
@@ -111,11 +137,13 @@
     <section class="showcase" id="brief" aria-labelledby="letter-title">
       <div class="wrap duo">
         <div>
-          <p class="label">Der Musterbrief</p>
-          <h2 id="letter-title">Lena kauft wieder. <em>Ihre Bewertung fehlt.</em></h2>
-          <p>Nach ihrem ersten Einkauf hat Lena keine Bewertung geschrieben. Jetzt bestellt sie wieder. Das siehst du. Deine nächste Kundin sieht nur das „Nie wieder“ von jemand anderem.</p>
-          <p>Eine weitere E-Mail ist schnell gelöscht. Aber wann hast du zuletzt einen Brief mit deinem Namen und echter Tinte bekommen?</p>
-          <button type="button" class="button secondary" data-open="muster">Musterbriefe ansehen</button>
+          <p class="label">Dein Muster auf Papier</p>
+          <h2 id="letter-title">Sieht das wirklich <em>handgeschrieben aus?</em></h2>
+          <p>Auf dem Bildschirm kann jede Schrift echt aussehen. Deshalb hältst du den ersten Brief selbst in der Hand.</p>
+          <p>Ein Plotter führt den Stift über das Papier. Schau dir die Tinte an, lies den Text laut und scanne den Code. Würdest du den Brief so verschicken?</p>
+          <p><strong>Erst wenn du Ja sagst, schreiben wir den Rest.</strong></p>
+          <div class="paper-actions"><button type="button" class="button secondary" data-open="muster">Mit meinem Namen testen</button>
+          <a class="go" href="#rueckruf">Papiermuster besprechen</a></div>
         </div>
       <div class="letter-stage">
         <button class="still" data-open="muster" type="button" aria-label="Drei Musterbriefe ansehen" aria-haspopup="dialog">
@@ -148,7 +176,7 @@
         <figure class="qr-example">
           <div class="qr-card">
             <img src="assets/c-qr-gelb.webp" width="960" height="640" loading="lazy" alt="Zwei beispielhafte QR-Codes auf derselben Karte">
-            <span>Shop</span><span>Amazon</span>
+            <strong>Jetzt bewerten</strong><span>Shop</span><span>Amazon</span>
           </div>
 
         </figure>
@@ -220,37 +248,24 @@
       <div class="wrap block report">
         <div class="report-copy">
           <p class="label">Auswertung nach 30 Tagen</p>
-          <h2 id="track-title">Lohnt sich der Brief <em>für deinen Shop?</em></h2>
-          <p>Deine Bewertungsmail läuft weiter. Ein Teil deiner Kunden bekommt zusätzlich Post. Wenn dein Shop beide Gruppen erfasst, schätzen wir, wie viele Bewertungen du durch den Brief dazugewinnst.</p>
+          <h2 id="track-title">Viele Scans. <em>Keine Bewertung?</em></h2>
+          <p>Lena scannt den Code. Dein Shop verlangt ein Passwort. Lena ist weg. Darum testen wir deine Links vorab am Handy.</p>
         </div>
         <dl class="advice">
           <div>
-            <dt>Mehr Bewertungen mit Brief?</dt>
-            <dd>Du siehst die geschätzten Kosten pro zusätzlicher Bewertung.</dd>
+            <dt>Wie viele Briefe führten zum Scan?</dt>
+            <dd>Wo möglich, zählen wir jeden aufgerufenen Briefcode einmal.</dd>
           </div>
           <div>
-            <dt>Viele Scans, kaum Bewertungen?</dt>
-            <dd>Wir prüfen am Handy, ob eine Produktsuche oder ein Login im Weg steht.</dd>
+            <dt>Wie viele haben bewertet?</dt>
+            <dd>Wir zeigen, wie viele Bewertungen die Plattform den Briefen zuordnet. Bei Amazon bleibt diese Zuordnung offen.</dd>
           </div>
           <div>
-            <dt>Kein klarer Vorteil?</dt>
-            <dd>Dann raten wir dir, das Porto für den nächsten Versand zu sparen.</dd>
+            <dt>Lohnt sich das Porto?</dt>
+            <dd>Mit passenden Shopdaten vergleichen wir zwei zufällig gebildete Gruppen mit und ohne Brief. Bei einem Zuwachs schätzen wir die Kosten je zusätzlicher Bewertung.</dd>
           </div>
         </dl>
-        <a class="button red" href="#rueckruf">Kostenlosen Rückruf anfragen</a>
-      </div>
-    </section>
-    <section class="proof" id="erfahrung" aria-labelledby="our-stores">
-      <div class="wrap block">
-        <p class="label">Unsere eigenen Shops · SBX GmbH</p>
-        <h2 id="our-stores">Wir kennen die Händlerseite <em>aus eigener Erfahrung.</em></h2>
-        <p>Mit BebeLux und STARKFELD verkaufen wir selbst online. Hier kannst du die öffentlichen Bewertungen unserer Marken nachlesen.</p>
-        <div class="counts">
-          <a href="https://www.amazon.de/dp/B0FD9JSJDC" target="_blank" rel="noopener noreferrer"><strong>72</strong><span>Rezensionen auf Amazon</span><small>BebeLux · BebeWarm V2</small></a>
-          <a href="https://www.amazon.de/dp/B0GFXC9ZK5" target="_blank" rel="noopener noreferrer"><strong>65</strong><span>Rezensionen auf Amazon</span><small>STARKFELD · STARKBOOTS V2</small></a>
-          <a href="https://de.trustpilot.com/review/bebe-lux.de" target="_blank" rel="noopener noreferrer"><strong>28</strong><span>Bewertungen auf Trustpilot</span><small>BebeLux</small></a>
-          <a href="https://de.trustpilot.com/review/starkfeld.com" target="_blank" rel="noopener noreferrer"><strong>145</strong><span>Bewertungen auf Trustpilot</span><small>STARKFELD</small></a>
-        </div>
+        <a class="button red" href="#rueckruf">Messung vorab besprechen</a>
       </div>
     </section>
     <section id="fragen" class="wrap block faq" aria-labelledby="questions">
@@ -258,11 +273,11 @@
       <div class="accordion">
         <details><summary>Warum soll ich für einen Brief zahlen, wenn ich schon E-Mails verschicke?</summary><p>Wenn deine E-Mails genug Bewertungen bringen, spar dir das Porto. Wenn du es genauer wissen willst, lass die Mails weiterlaufen. Eine zufällig ausgewählte Hälfte deiner Kunden bekommt zusätzlich Post. So kannst du bei passenden Shopdaten beide Gruppen vergleichen.</p></details>
         <details><summary>Was, wenn jemand einen Stern gibt?</summary><p>Auch dann führt der QR‑Code direkt zur Bewertung. Wer nur zufriedene Kunden einlädt, verzerrt das Bild. Wir fragen alle in der ausgewählten Gruppe gleich, ohne Prämien oder Bitte um fünf Sterne.</p></details>
-        <details><summary>Ist die Handschrift nur eine Schriftart?</summary><p>Ein Schreibplotter führt einen Stift über jede Karte. Ob dir das Ergebnis gefällt, siehst du am Muster auf Papier. Erst nach deiner Freigabe schreiben wir die übrigen Briefe.</p></details>
+        <details><summary>Schreibt das wirklich ein Mensch?</summary><p>Ein Mensch formuliert den Text. Ein Schreibplotter führt den Stift und schreibt jede Karte einzeln mit echter Tinte. Du kannst <button class="inline" type="button" data-open="muster">die Schrift mit deinem Namen testen</button>. Entscheidend ist das Muster auf Papier. Erst mit deiner Freigabe schreiben wir die übrigen Briefe.</p></details>
         <details><summary>Was kostet der erste Versuch wirklich?</summary><p>250 Briefe kosten in Deutschland voraussichtlich 797,50 € netto, inklusive Text, Karte, Umschlag, Standardporto und Auswertung. Im <a href="#preise" class="inline">Preisvergleich</a> findest du auch 500 und 1.000 Briefe. Für Österreich, die Schweiz und andere Mengen rechnen wir individuell. Den verbindlichen Preis kennst du vor dem Auftrag.</p></details>
         <details><summary>Was passiert, wenn niemand bewertet?</summary><p>Du zahlst den vereinbarten Preis für den Versand. Eine bestimmte Zahl an Bewertungen können wir dir nicht versprechen. Bleibt der Effekt aus, empfehlen wir keinen zweiten Durchgang. Es gibt kein Abo.</p></details>
         <details><summary>Kann ich sehen, wer den Brief gelesen hat?</summary><p>Nein. Wo es möglich ist, zählen wir die aufgerufenen Codes. Ein Scan belegt weder, wer den Brief gelesen hat, noch, ob jemand eine Bewertung abgegeben hat.</p></details>
-        <details><summary>Wie viele Bewertungen bringt der Brief wirklich?</summary><p>Erfasst dein Shop beide Gruppen, vergleichen wir nach 30 Tagen die Zahl der Bewertungen mit und ohne Brief. Wir zeigen dir, wie sicher die Schätzung ist und was eine zusätzliche Bewertung bei einem Zuwachs kostet.</p><p>Bei Google sehen wir neue Rezensionen am Standort. Welche davon auf einen Brief zurückgehen, bleibt offen. Bei Trustpilot prüfen wir vorab, welche Bewertungen die Plattform der Einladung per QR‑Code zuordnet.</p></details>
+        <details><summary>Welche Bewertungen wären auch ohne Brief gekommen?</summary><p>Dafür bekommen alle Kunden deine übliche Anfrage und eine zufällig ausgewählte Hälfte zusätzlich den Brief. Kann dein Shop die Bewertungen beider Gruppen erfassen, vergleichen wir nach 30 Tagen die Anteile. Wir zeigen dir, wie sicher die Schätzung ist und was eine zusätzliche Bewertung bei einem Zuwachs kostet.</p><p>Bei Google sehen wir neue Rezensionen am Standort. Welche davon auf einen Brief zurückgehen, bleibt offen. Bei Trustpilot prüfen wir vorab, welche Bewertungen die Plattform der Einladung per QR‑Code zuordnet.</p></details>
         <details><summary>Wer entscheidet, wo meine Kunden bewerten?</summary><p>Du gibst uns bis zu zwei Bewertungslinks. Wir testen jeden Link und drucken den passenden QR‑Code mit dem Namen der Plattform auf den Brief. Bei zwei Zielen entscheiden deine Kunden selbst, welchen Code sie scannen.</p></details>
         <details><summary>Kann ich Amazon als Bewertungsziel wählen?</summary><p>Ja, für ein passendes Produkt und eigene Kunden, die du zu diesem Zweck anschreiben darfst. Wir prüfen den Link vorab. Der Code führt direkt zu Amazon. Wir verwenden keine Amazon-Bestelladressen für den Briefversand und können einzelne Amazon-Rezensionen keinem Brief zuordnen.</p></details>
         <details><summary>Wann gehen die Briefe zur Post?</summary><p>Du bekommst mit dem Angebot einen möglichen Posttermin für deine Stückzahl. Sobald Muster und Adressen freigegeben sind, bestätigen wir ihn. Die Postlaufzeit kommt dazu.</p></details>
@@ -307,12 +322,20 @@
     </div>
     <div class="samples">
       <div>
-        <h2 id="sample-title">So sieht dein <em>Brief aus.</em></h2>
+        <h2 id="sample-title">Dein Brief <em>zur Probe.</em></h2>
         <div class="choices" role="group" aria-label="Beispiel wählen">
           <button type="button" aria-pressed="true" data-sample="0">Onlineshop<img src="assets/icons/unterstreichung.webp" alt=""></button>
           <button type="button" aria-pressed="false" data-sample="1">Handwerk<img src="assets/icons/unterstreichung.webp" alt=""></button>
           <button type="button" aria-pressed="false" data-sample="2">Dienstleistung<img src="assets/icons/unterstreichung.webp" alt=""></button>
         </div>
+        <form id="personalize" class="name-test" method="dialog" autocomplete="off" hidden>
+          <label for="try-name">Teste die Schrift mit deinem Vornamen</label>
+          <div>
+            <input id="try-name" type="text" maxlength="16" placeholder="z. B. Alex" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="name-error">
+            <button type="submit">Schreiben</button>
+          </div>
+          <small id="name-error" role="status"></small>
+        </form>
         <p id="transcript" aria-live="polite" aria-atomic="true"></p>
       </div>
       <div class="sample-stage">
@@ -320,7 +343,7 @@
         <figure id="sample-codes" class="qr-example" hidden>
           <div class="qr-card">
             <img src="assets/c-qr-gelb.webp" width="960" height="640" loading="lazy" alt="Zwei beispielhafte QR-Codes auf derselben Karte">
-            <span>Shop</span><span>Amazon</span>
+            <strong>Jetzt bewerten</strong><span>Shop</span><span>Amazon</span>
           </div>
 
         </figure>
@@ -331,9 +354,13 @@
       </div>
       <div class="sample-bottom">
         <a href="#rueckruf" class="button dark" data-close>Meinen Brief besprechen</a>
-        <p>Im fertigen Brief führt jeder QR‑Code direkt zur gewählten Bewertungsseite.</p>
+        <p>Hier siehst du die digitale Vorschau. Auf Papier prüfst du Schrift und QR‑Code vor der Freigabe.</p>
       </div>
     </div>
+  </dialog>
+  <dialog id="scan" aria-label="Postkarte im Detail">
+    <button type="button" data-close aria-label="Schließen" class="close">×</button>
+    <img src="assets/c-scan.webp" alt="Links steht in blauer Handschrift „Liebe Lena, danke für deinen Einkauf! Alles Liebe, Mia“. Rechts zeigt ein gedruckter Pfeil von „Jetzt bewerten“ auf die beiden QR-Codes für Shop und Amazon." width="1254" height="1254" loading="lazy">
   </dialog>
   <dialog id="impressum" class="info" aria-labelledby="imprint-title">
     <button type="button" data-close aria-label="Schließen" class="close">×</button>
@@ -346,7 +373,7 @@
   <dialog id="datenschutz" class="info" aria-labelledby="privacy-title">
     <button type="button" data-close aria-label="Schließen" class="close">×</button>
     <h2 id="privacy-title">Datenschutz</h2>
-    <p>Diese Vorschau prüft die Telefonnummer nur im Browser. Das Formular übermittelt und speichert keine Eingaben. Ein Rückruf wird nicht ausgelöst.</p>
+    <p>Diese Vorschau verarbeitet deinen Beispielnamen und deine Telefonnummer nur im Browser. Das Formular übermittelt und speichert keine Eingaben. Ein Rückruf wird nicht ausgelöst.</p>
     <p>Die Vorschau liegt auf <a class="inline" href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer" target="_blank">GitHub Pages</a>. Beim Aufruf erhält der Hostinganbieter technische Verbindungsdaten wie deine IP-Adresse. Wir verwenden keine eigenen Analyse- oder Werbedienste. Wenn du eine verlinkte Quelle öffnest, gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
     <p>SBX GmbH, Schönestraße 33, 70372 Stuttgart, Deutschland. <a class="inline" href="https://www.bebe-lux.de/policies/legal-notice" target="_blank" rel="noopener noreferrer">Kontakt zur SBX GmbH</a></p>
   </dialog>

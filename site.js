@@ -9,7 +9,7 @@ function setMenu(isOpen) {
   menu.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
   menu.firstElementChild.textContent = isOpen ? '×' : '☰';
   if (sampleLink) {
-    document.querySelectorAll('main,footer').forEach(element => { element.inert = isOpen; });
+    document.querySelectorAll('main,footer,.trust-bar').forEach(element => { element.inert = isOpen; });
     if (isOpen) {
       navigation.scrollTop = 0;
       navigation.querySelector('a').focus({preventScroll:true});
@@ -66,6 +66,30 @@ const letters = [
 const choice = document.querySelector('#sample-choice');
 const codePreview = document.querySelector('#sample-codes');
 const replay = document.querySelector('#sample-replay');
+const nameTest = document.querySelector('#personalize');
+const firstName = document.querySelector('#try-name');
+const nameError = document.querySelector('#name-error');
+let greeting = '';
+function clearNameError() {
+  firstName.removeAttribute('aria-invalid');
+  nameError.textContent = '';
+}
+firstName.addEventListener('input', clearNameError);
+nameTest.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = firstName.value.trim().normalize('NFC').replace(/\s+/gu, ' ');
+  if (name && !/^[a-zA-ZäöüÄÖÜß]+(?:[ -][a-zA-ZäöüÄÖÜß]+)*$/u.test(name)) {
+    nameError.textContent = 'Die Schreibvorschau kennt A–Z, Ä, Ö, Ü, ß, Leerzeichen und Bindestriche. Probiere einen Beispielnamen.';
+    firstName.setAttribute('aria-invalid','true');
+    firstName.focus();
+    return;
+  }
+  clearNameError();
+  greeting = name ? 'Hallo ' + name + ',' : '';
+  selectLetter(0);
+  firstName.blur();
+  requestAnimationFrame(() => samplePaper.scrollIntoView({block:'nearest'}));
+});
 function showCodes(show) {
   samplePaper.hidden = show;
   codePreview.hidden = !show;
@@ -80,6 +104,8 @@ function selectLetter(index) {
   const example = letters[index];
   sampleWriter?.destroy();
   const paper = template.cloneNode(true);
+  nameTest.hidden = index !== 0;
+  if (index === 0 && greeting) paper.querySelector('.hello').textContent = greeting;
   if (example.lines) {
     const lines = paper.querySelectorAll('.letter span');
     const heart = paper.querySelector('.sign img');
@@ -123,6 +149,11 @@ document.querySelectorAll('dialog').forEach(dialog => {
     if (dialog.id === 'muster') {
       sampleWriter?.destroy();
       sampleWriter = null;
+      greeting = '';
+      firstName.value = '';
+      clearNameError();
+      samplePaper.replaceChildren();
+      document.querySelector('#transcript').replaceChildren();
     }
   });
   dialog.querySelectorAll('[data-close]').forEach(control => control.addEventListener('click', () => dialog.close()));
